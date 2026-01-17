@@ -21,3 +21,9 @@ class Library:
         if book_id not in self.books:
             raise ValueError("Book not found")
         self.books[book_id]["status"] = "Available"
+    def generate_report(self):
+        report = "Book ID | Title | Author | Status\n"
+        report += "-" * 40 + "\n"
+        for book_id, info in self.books.items():
+            report += f"{book_id} | {info['title']} | {info['author']} | {info['status']}\n"
+        return report
